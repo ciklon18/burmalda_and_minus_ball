@@ -1,0 +1,29 @@
+#!/bin/sh
+# Блокирует коммит, если в дереве есть что-то похожее на секрет.
+# Установка: git config core.hooksPath .githooks
+
+set -e
+
+if command -v python3 >/dev/null 2>&1; then
+    PY="python3"
+elif command -v python >/dev/null 2>&1; then
+    PY="python"
+elif command -v py >/dev/null 2>&1; then
+    PY="py -3"
+else
+    echo "pre-commit: python не найден — сканер пропущен" >&2
+    exit 0
+fi
+
+if "$PY" tools/scan_secrets.py . --fail-on-findings >/dev/null 2>&1; then
+    exit 0
+fi
+
+echo "" >&2
+echo "pre-commit: найдены секреты — коммит заблокирован" >&2
+echo "" >&2
+"$PY" tools/scan_secrets.py . --fail-on-findings >&2 || true
+echo "" >&2
+echo "Убери значения из файлов (в .env.example должны быть пустые), затем повтори коммит." >&2
+echo "Если это ложное срабатывание — поправь шаблоны в tools/scan_secrets.py." >&2
+exit 1

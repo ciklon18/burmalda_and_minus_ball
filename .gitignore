@@ -1,0 +1,28 @@
+# Секреты и всё, что к ним ведёт
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+secrets/
+credentials.json
+service-account*.json
+
+# Бэкапы и артефакты, где обычно оседают копии конфигов
+*.bak
+*.bak-*
+*.orig
+*.log
+__pycache__/
+.venv/
+venv/
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
